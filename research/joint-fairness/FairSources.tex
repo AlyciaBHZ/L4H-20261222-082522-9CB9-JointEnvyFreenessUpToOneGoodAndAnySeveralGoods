@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EF}{\mathrm{EF}}
+\title{Simultaneous EF1 and EF$k$X with a lower bound on bundle sizes}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Let $n\ge1$ agents have nonnegative additive valuations $v_i$ on a set
+$M$ of $m$ goods. Fix an integer $k\ge2$. In a partial allocation $X$
+write $P=M\setminus\bigcup_i X_i$ for the pool and $u_i=v_i(X_i)$.
+We require pairwise disjoint bundles. We call an allocation fair here
+if for all $i,j$ both of the following hold, as in \cite[Definition 2.1]{target}.
+\begin{itemize}
+\item If $X_j\ne\varnothing$, some $h\in X_j$ satisfies
+$v_i(X_j\setminus\{h\})\le u_i$ (EF1).
+\item Every $D\subseteq X_j$ with $|D|=\min(k,|X_j|)$ satisfies
+$v_i(X_j\setminus D)\le u_i$ (EF$k$X).
+\end{itemize}
+Zero-valued goods are eligible for removal.
+
+\begin{theorem}\label{thm:main}
+If $m\le kn+2$, there is a complete fair allocation. More generally,
+for $m\ge kn$ there is a fair partial allocation with $|X_i|\ge k$ for
+every $i$, $v_i(\{g\})\le u_i$ for every $i$ and $g\in P$, and
+\[
+ |P|\le\min\left\{n-1,\,
+ \max\left(0,\left\lfloor\frac{m-kn-1}{2}\right\rfloor\right)\right\}.
+\]
+For $k=2$ this allocation also satisfies $v_i(P)\le u_i$ for every $i$.
+\end{theorem}
+
+The source rotations below adapt the minimal envied sets and update
+rule U2 of Chaudhury, Kavitha, Mehlhorn and Sgouritsa
+\cite[Section 2, Lemma 7 and Theorem 8]{charity}. Their result for partial
+EFX allocations already bounds the pool size by the number of sources
+minus one. We enforce a lower bound on bundle sizes by padding short
+replacement bundles. Counting excess goods at sources then gives the
+bound involving $m-kn$. The pool argument for $k=2$ also uses their
+rule U1 with an extra path rotation.
+
+\paragraph{Initialization.}
+In round robin, agents in a fixed repeating order take a favorite
+remaining good. Every agent's $r$th pick dominates, in her own
+valuation, any other agent's $(r+1)$st pick whenever that pick exists.
+Summing gives EF1 by deleting the first pick of the compared bundle.
+For $m\le kn$ finish in this way. Every bundle has size at most $k$.
+For $m\ge kn$, stop after $k$ rounds. All bundles have size $k$ and
+each agent values her first pick at least as much as any pool good.
+
+For the rest of the proof suppose $m\ge kn$. Among the fair partial
+allocations satisfying the two invariants
+\[
+ |X_i|\ge k,\qquad v_i(\{g\})\le u_i\quad(i\in[n],\ g\in P)
+\]
+choose one lexicographically maximizing $(\sum_i u_i,m-|P|)$.
+Such a choice exists by finiteness and initialization. Form the directed
+envy graph with edge $i\to j$ if $v_i(X_j)>u_i$. It has no directed cycle,
+since giving each member of a cycle her successor's bundle strictly
+improves all its members and preserves feasibility. Indeed, all old
+bundles that are reassigned retain their fairness inequalities against
+the weakly increased own values. Every vertex is therefore reachable
+from a source, a vertex of indegree zero. A path of length zero is allowed.
+Let $S$ be the source set and $s=|S|$.
+
+\begin{lemma}\label{lem:source}
+If $P\ne\varnothing$, each source $a$ has at least $k+1$ goods.
+For each $a\in S$ and $g\in P$ there exist a set $T_{a,g}\subseteq
+X_a\cup\{g\}$ containing $g$ and an agent $b_{a,g}$ satisfying
+\[
+ k\le |T_{a,g}|\le \max(k,|X_a|+1-k),\qquad
+ v_{b_{a,g}}(T_{a,g})>u_{b_{a,g}} .
+\]
+For every agent $i$, the bundle $T_{a,g}$ satisfies both fairness
+inequalities with right hand side $u_i$.
+\end{lemma}
+
+\begin{proof}
+Put $B=X_a\cup\{g\}$. Giving $B$ to $a$ preserves EF1 by deleting $g$,
+since $v_i(X_a)\le u_i$ for all $i$. If $|X_a|=k$, deleting $k$ goods
+from $B$ leaves a singleton from $X_a$ or $\{g\}$, each worth at most
+$u_i$. This would improve the lexicographic objective. Thus
+$|X_a|\ge k+1$. For the same reason some $B\setminus D$, $|D|=k$,
+is strictly preferred to the current bundle by some agent.
+
+Within $B\setminus D$ take an inclusion-minimal set $Z$ that some
+agent $b$ strictly prefers to her current bundle. Necessarily $g\in Z$,
+as $X_a$ is unenvied. Every proper subset of $Z$ is worth at most $u_i$
+to every $i$. If $|Z|\ge k$, set $T_{a,g}=Z$. Otherwise enlarge $Z$
+arbitrarily within $B$ to size $k$, setting the result to $T_{a,g}$.
+In the latter case EF$k$X holds trivially and deleting $g$ proves EF1.
+The preference of $b$ persists by monotonicity. The upper bound follows
+from $|T_{a,g}|=\max(k,|Z|)$ and $Z\subseteq B\setminus D$.
+\end{proof}
+
+\begin{lemma}\label{lem:cycle}
+Partition the envy graph into rooted directed trees, one for each
+source, by keeping one incoming edge per nonsource. For each $a\in S$
+and $g\in P$ draw a directed arc from $a$ to the root of the tree
+containing $b_{a,g}$ and label this arc $g$. These arcs have no directed
+cycle with distinct labels, including a loop. In particular $|P|<s$.
+\end{lemma}
+\begin{proof}
+The trees exist because the envy graph is acyclic. Suppose that a
+simple directed cycle has successive sources $a_1,\ldots,a_\ell$ and
+distinct labels $g_1,\ldots,g_\ell$, with cyclic indexing.
+For each $r$, follow the tree path from $a_{r+1}$ to $b_{a_r,g_r}$.
+The paths are vertex-disjoint. On each path give every nonterminal
+vertex its successor's original bundle and give the terminal vertex
+$T_{a_r,g_r}$. These new terminal bundles use only distinct pool goods
+and parts of the original source bundles freed by the paths.
+All agents on the paths strictly improve. Lemma~\ref{lem:source}
+certifies the new bundles against all the old own values. The unused
+goods newly placed in the pool come only from unenvied bundles, so
+the singleton bounds continue to hold. This contradicts maximality.
+If $|P|\ge s$, assign a different pool good to each source and retain
+only the corresponding arc at that source. The resulting finite graph
+of outdegree one contains a directed cycle with distinct labels.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $p=|P|$. If $p>0$, the two lemmas give
+\[
+ m=p+\sum_i |X_i|\ge p+kn+s\ge kn+2p+1.
+\]
+This proves the numerical claims, including completeness for $m\le kn+2$.
+
+For $k=2$, suppose an agent strictly prefers $P$ to her own bundle.
+Take an inclusion-minimal subset $Z\subseteq P$ strictly preferred by
+some agent $b$ to her own bundle. The singleton bounds give $|Z|\ge2$.
+On a path from a source to $b$ move each successor's bundle to its
+predecessor and give $Z$ to $b$. Return the original source bundle
+to the pool. Its goods satisfy the singleton bounds. The minimality
+of $Z$ gives both fairness inequalities, and all path agents strictly
+improve, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:exceptions}
+For each good $g$ let
+\[
+ E(g)=\{i:\ \exists D\subseteq M\setminus\{g\},\ |D|=k,\,
+              v_i(\{g\})>v_i(D)\}.
+\]
+For every $m$, if $|E(g)|\le1$ for every good, a complete fair allocation
+exists. For $m\ge kn$ we may still require every bundle to have at least
+$k$ goods. In fact, in the maximizing partial allocation used above,
+every nonempty $Q\subseteq P$ satisfies
+\[
+ \left|\bigcup_{g\in Q} E(g)\right|\ \ge\ |Q|+1.
+\]
+\end{theorem}
+\begin{proof}
+Only the case $m\ge kn$ needs proof. In Lemma~\ref{lem:source} the
+witness $b=b_{a,g}$ strictly prefers $Z\subseteq (X_a\cup\{g\})\setminus D$
+to her own bundle, where $D\subseteq X_a$ has size $k$. Thus
+\[
+ u_b<v_b(X_a)-v_b(D)+v_b(\{g\})\le u_b-v_b(D)+v_b(\{g\}),
+\]
+so $b\in E(g)$. Fix the trees of Lemma~\ref{lem:cycle} and let $R$
+be the roots of trees containing at least one member of
+$\bigcup_{g\in Q}E(g)$. This set of roots is nonempty and every arc
+labelled by a good of $Q$ has its head in $R$. If $|R|\le |Q|$,
+assign distinct goods of $Q$ to the roots in $R$. The selected arcs
+from those roots remain in $R$, giving a cycle with distinct labels,
+a contradiction. Hence $|\bigcup_{g\in Q}E(g)|\ge |R|>|Q|$.
+Apply this to a singleton $Q$ to prove completeness under the hypothesis.
+\end{proof}
+
+The exceptional agent may depend on the good. For $m>k$ the test for
+membership in $E(g)$ uses only the sum of the $k$ cheapest goods other
+than $g$ in that agent's valuation. For example, the theorem includes
+instances with one unrestricted agent and all other agents assigning
+values in individual intervals $[c_i,kc_i]$, $c_i\ge0$.
+
+
+\section*{Two additional goods for EF2X}
+
+\begin{theorem}\label{thm:extra}
+For $k=2$ and $m\le 2n+4$, there is a complete fair allocation.
+For $m\ge 2n$, the allocation of Theorem~\ref{thm:main} satisfies
+the stronger bound
+\[
+ |P|\le \max\left(0,\left\lfloor\frac{m-2n-3}{2}\right\rfloor\right).
+\]
+\end{theorem}
+\begin{proof}
+Use the same maximizing allocation with $k=2$. Suppose $p=|P|>0$
+and fix $g\in P$. By Lemmas~\ref{lem:source} and~\ref{lem:cycle},
+all sources hold at least three goods and $s\ge p+1$. Define
+\[
+ e=\sum_{a\in S}(|X_a|-3)+\sum_{q\notin S}(|X_q|-2).
+\]
+We prove $e\ge2$, which gives $m=2n+p+s+e\ge2n+2p+3$.
+Assume to the contrary that $e\le1$. Apart from at most one extra
+good, all sources hold triples and all nonsources hold pairs.
+
+Write $v_i(h)$ for the value of a singleton. Call a good $h$ safe
+if $v_i(h)\le u_i$ for all $i$. All source and pool goods are safe.
+Any pair containing a safe good satisfies both fairness conditions
+against the old own values, since one can delete the other good for EF1.
+
+\paragraph{Retained goods.}
+For every pair owner $i$ we claim $v_i(h)\ge v_i(g)$ for all $h\in X_i$.
+If $h$ is safe and the claim fails, replace $h$ by $g$, returning $h$
+to the pool. The resulting pair contains the safe good $g$. If $h$
+is unsafe, take an agent $r$ with $v_r(h)>u_r$ and a path from a
+source $c$ to $r$. This path avoids $i$ by acyclicity, since $r\to i$.
+Give each nonterminal vertex the old bundle of its successor. Give $r$
+the pair consisting of $h$ and one good of $X_c$, returning the
+remaining goods of $X_c$ to the pool. Give $i$ the pair
+$(X_i\setminus\{h\})\cup\{g\}$. Both new pairs contain a safe good,
+all returned goods are safe, and all agents involved strictly improve
+if $v_i(h)<v_i(g)$. This proves the claim.
+
+\paragraph{Choice of a forest.}
+For every nonsource $q$ choose one incoming edge $r\to q$ as follows.
+If $q$ holds a triple, take any incoming edge. If $q$ holds a pair
+with an unsafe good $h$, choose $r$ with $v_r(h)>u_r$, mark this
+edge and record $h$ for transfer. Otherwise $q$ holds a pair of safe
+goods. Adding $g$ to $X_q$ gives a triple of safe goods and satisfies
+EF2X. EF1 must fail against the old own values, since otherwise this
+addition would improve the objective. Thus there is an agent $r$ with
+\begin{equation}\label{eq:pred}
+ v_r(X_q)>u_r,\qquad v_r(h)+v_r(g)>u_r
+       \quad\text{for every } h\in X_q .
+\end{equation}
+Choose this $r$ and record either good of $X_q$ for transfer.
+The resulting edges form a forest rooted at the sources.
+
+\paragraph{Witnesses and a cycle.}
+For each source $a$, adding $g$ to $X_a$ fails EF2X. Choose a
+two-element subset $D_a\subseteq X_a$ and an agent $i_a$ with
+\[
+ H_a=X_a\setminus D_a,\qquad v_{i_a}(H_a)+v_{i_a}(g)>u_{i_a}.
+\]
+The removed pair lies in $X_a$ since deleting $g$ leaves at most
+the unenvied bundle $X_a$. Here $|H_a|\in\{1,2\}$. The bundle
+$H_a\cup\{g\}$ satisfies EF1 by deleting $g$ and EF2X by safety of
+its goods. Hence
+\begin{equation}\label{eq:sourceRet}
+ v_a(D_a)\ge v_a(g).
+\end{equation}
+Indeed, otherwise $a$ could strictly improve by taking
+$H_a\cup\{g\}$ and returning $D_a$ to the pool.
+
+Draw an arc from $a$ to the root of the tree containing $i_a$.
+Choose a simple directed cycle of these arcs. A loop is impossible,
+since the tree path from $a$ to $i_a$ would allow a rotation ending
+in $H_a\cup\{g\}$. Each arc $a\to b$ in the cycle specifies a path
+in the tree rooted at $b$, from $b$ to $i_a$. These paths are
+vertex-disjoint. Each cycle source $a$ will supply $H_a$ to $i_a$
+and will have $D_a$ available for its own tree.
+
+Choose one path for an ordinary rotation. If some $|H_a|=2$ on
+the cycle choose the path ending at that $i_a$. If a path contains
+a nonsource triple choose that path. The two requirements cannot
+conflict, as $e\le1$. Otherwise choose any path. Give the nonterminal
+vertices on this path their successors' original bundles and the
+terminal vertex $i_a$ the bundle $H_a\cup\{g\}$. Return the two
+goods of $D_b$ at its root $b$ to the pool. This is the only use of $g$.
+
+\paragraph{Other paths.}
+On any remaining path from $b$ to $i_a$, all vertices except $b$
+hold pairs and $H_a=\{x\}$ is a singleton. If a marked edge occurs,
+let $r\to q$ be the last such edge towards the terminal vertex.
+Give each vertex strictly before $r$ its successor's original bundle.
+Give $r$ the recorded unsafe good of $X_q$ together with one good
+of $D_b$, and put the other good of $D_b$ in the pool.
+This strictly improves $r$, including when $r=b$.
+
+For the suffix starting at $q$ in the marked case, or for the entire
+path in the unmarked case, every nonroot pair owner gives her recorded
+good to her predecessor and keeps the other good. She receives her
+successor's recorded good, or $x$ if she is the terminal vertex.
+The received good is safe, since all edges after the last marked edge
+are unmarked. The retained good is worth at least $v_i(g)$ to its
+owner $i$. Therefore \eqref{eq:pred}, or the witness inequality for
+the terminal, gives strict improvement. Each such new pair has a safe
+good.
+
+In the unmarked case the root $b$ keeps $D_b$ and receives its
+successor's recorded good, or $x$ if the path has length zero.
+The same strict comparison holds by \eqref{eq:sourceRet}. This triple
+consists of safe goods and satisfies EF1 by deleting the received
+good, as $D_b\subseteq X_b$.
+
+All these changes are simultaneous. Each cycle source contributes
+disjoint sets $H_a,D_a$, the paths are disjoint, and all goods
+returned to the pool are safe. All changed agents strictly improve.
+The new bundles satisfy both fairness inequalities against the old
+own values and have size at least two. This contradicts maximality
+and proves $e\ge2$.
+\end{proof}
+
+\paragraph{Algorithmic scope.}
+The argument can be run by successive improvements from round robin.
+First eliminate envy cycles and try direct additions to sources. If
+these are unavailable and $p\ge s$, use the injection in
+Lemma~\ref{lem:cycle} to perform a rotation. Under the hypothesis of
+Theorem~\ref{thm:exceptions}, even a single pool good gives a loop by
+the same argument on $R$. For $k=2$ also perform the pool improvement
+whenever possible. Restart after each change. All these operations
+increase the lexicographic objective and their absence suffices for the
+conclusions above. In the extra case of Theorem~\ref{thm:extra}, also perform the
+improving replacements from the retained-goods argument, test direct
+additions to every pair, and test the source replacements in
+\eqref{eq:sourceRet}. When $e\le1$ the forest and cycle updates in that
+proof then apply. No global optimization oracle is
+required.
+
+One can also enforce the full assertion about every nonempty $Q$ in
+Theorem~\ref{thm:exceptions} in polynomial work per iteration. Build
+the bipartite graph with left vertices $g\in P$ and neighbors $E(g)$
+on the agent side. Delete each agent in turn and test for a matching
+covering the left side. By Hall's theorem all tests succeed exactly
+when every nonempty $Q$ has at least $|Q|+1$ neighbors. Indeed an
+equality $|N(Q)|=|Q|$ is broken by deleting one of its neighbors,
+and a strict deficiency survives every deletion. On failure, take the
+left vertices reachable from an unmatched left vertex by alternating
+paths for a maximum matching in the reduced graph. All their neighbors
+are matched to reachable left vertices, so after restoring the deleted
+agent this nonempty set $Q$ has at most $|Q|$ neighbors. The rotation
+on $R$ from Theorem~\ref{thm:exceptions} now gives an improvement.
+
+For fixed $k$ and fixed $d=m-kn\ge0$ this procedure uses strongly
+polynomially many arithmetic operations and comparisons. Every bundle
+has size at most $k+d$, since all other agents have at least $k$ goods.
+Each agent's own value never decreases, and hence strictly increases
+at most $\sum_{r=k}^{k+d}\binom{m}{r}$ times. Between strict increases
+there are at most $d$ direct additions, because $p\le d$. Thus the
+number of updates is at most
+$(d+1)(1+n\sum_{r=k}^{k+d}\binom{m}{r})$. All searches
+within an iteration use polynomial work. For example, a violation can
+be detected by deleting the $k$ cheapest goods for each observer, and
+a minimal envied set by repeated single deletions while some agent
+still envies the remainder. For rational input all numerical tests use
+sums of input values, of polynomial encoding length. In particular the
+complete result for $k=2$ and $m\le2n+4$ is constructive in strongly
+polynomial time. No such running time is claimed for unbounded $d$.
+
+\input{FairBarrier}
+
+\paragraph{Remaining case.}
+The unrestricted existence question in \cite[Section 6]{target} remains
+open here. The proof of Theorem~\ref{thm:extra} uses that
+at most one path needs a rotation with the pool good. If $e\ge2$,
+two different paths could each have a nonsource triple, and the
+single-good transfers above need not apply to either one.
+
+Here is a local obstruction to extending the transfer by simply
+retaining two goods of a nonsource triple. Agent $q$ holds $X,Y,Z$,
+each worth 2 to her. Three other agents $r_{XY},r_{XZ},r_{YZ}$ each
+hold a private pair worth 5 per good to its owner. Each $r_{AB}$
+values $A,B$ at 6 apiece. Two pool goods $g,h$ are worth $16/5$ each
+to $q$ and 5 each to every other agent. All unspecified values are zero.
+The partial allocation is fair, since each observer of the triple can
+remove one of her two favored goods, and every singleton is safe.
+Agent $q$ strictly prefers $\{g,h\}$ to her triple, whereas each
+$r_{AB}$ is indifferent between this pair and her own. Keeping only
+one old good and receiving $h$ would give $q$ just $26/5<6$.
+Keeping any two old goods $A,B$ and receiving $h$ would leave
+$r_{AB}$ facing a value of at least $11>10$ after every single
+deletion. This example concerns the local transfer alone. It does
+not satisfy all the maximality conditions used in the proof, and
+does not disprove existence.
+
+\begin{thebibliography}{9}
+\bibitem{target}
+G.~Amanatidis, A.~Korfiati, S.~Matiatos and A.~A.~Voudouris,
+\emph{The More You Get, the Less It Counts: Improved EFkX with EF1
+via Penalized Nash Welfare}, arXiv:2612.02868v1 (2026).
+\bibitem{charity}
+B.~Ray Chaudhury, T.~Kavitha, K.~Mehlhorn and A.~Sgouritsa,
+\emph{A Little Charity Guarantees Almost Envy-Freeness},
+arXiv:1907.04596.
+\end{thebibliography}
+\end{document}

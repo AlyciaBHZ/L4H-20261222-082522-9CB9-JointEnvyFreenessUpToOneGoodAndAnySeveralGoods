@@ -1,0 +1,126 @@
+\section*{A sharp obstruction to preserving all initial utilities}
+
+The next example concerns extensions of a given partial allocation.
+It allows arbitrary changes of ownership. Only the lower bounds on
+individual utilities are fixed.
+
+\begin{theorem}\label{thm:barrier}
+For $k=2$ there is an instance with $n=10$ and $m=25=2n+5$ and a fair
+partial allocation $X$ with one unallocated good $g$, at least two
+goods per agent, and $v_i(g)\le v_i(X_i)$ for all $i$. The only fair
+partial allocation $Y$ satisfying $v_i(Y_i)\ge v_i(X_i)$ for every
+agent $i$ is $X$ itself. Nevertheless, a complete fair allocation exists.
+\end{theorem}
+
+\begin{proof}
+There are two groups $s\in\{A,B\}$, and $\bar s$ denotes the other
+group. Group $s$ has five agents, namely $R_s$, $Q_s$, and one agent
+$P_{s,ij}$ for each unordered pair $ij\in\{xy,xz,yz\}$.
+In the initial allocation $X$ give $R_s$ the goods $h_s,\ell_s,r_s$,
+give $Q_s$ the goods $x_s,y_s,z_s$, and give each $P_{s,ij}$ two
+distinct goods called her private goods. These twelve goods per group
+are all distinct. Leave the last good $g$ unallocated.
+
+The following table specifies the values of individual goods.
+All unlisted values are zero. Private goods are named for their
+initial owners.
+\[
+\begin{array}{c|l|c}
+ \text{Agent}&\text{Goods}&\text{Value per good}\\ \hline
+ R_s &h_s,\ell_s,r_s&10\\
+     &\text{all six private goods of group }s&21\\
+     &g&19/2\\ \hline
+ Q_s &x_s,y_s,z_s&10\\
+     &g,h_{\bar s}&16\\ \hline
+ P_{s,ij}&\text{her own two private goods}&15\\
+     &i_s,j_s&18\\
+     &g,h_{\bar s}&14
+\end{array}
+\]
+Every agent has utility $30$ in $X$. An agent $R_s$ envies only
+the pairs of private goods in her group, and $P_{s,ij}$ envies only
+the triple held by $Q_s$. In each case deleting one of the two valued
+goods leaves value at most $21$. No $Q_s$ envies any bundle.
+Every triple consists of goods worth individually at most $30$ to
+every agent. Thus $X$ satisfies EF1 and EF2X, and the pool good is
+worth at most $16$ to every agent.
+
+Let $Y$ be any fair partial allocation giving every agent utility at
+least $30$. Call group $s$ active if $Q_s$ lacks at least one of
+$x_s,y_s,z_s$ or some $P_{s,ij}$ lacks at least one of her private
+goods. We first show that in an active group both $g$ and $h_{\bar s}$
+must be held by agents from among $Q_s$ and the three $P_{s,ij}$.
+
+Suppose $Q_s$ lacks at least one of her three initial goods. She must
+hold at least one of $g,h_{\bar s}$. If she holds exactly one, she must
+also hold two of her initial goods, say $i_s,j_s$, since $10+16<30$.
+Then $P_{s,ij}$ values $Q_s$'s bundle after any one deletion at least
+$18+14=32$. By EF1 her own utility must be at least $32$. Her private
+goods are worth only $30$ in total, and $i_s,j_s$ are unavailable,
+so she must hold the other good from $\{g,h_{\bar s}\}$.
+If instead $Q_s$ retains all three initial goods and some $P_{s,ij}$
+lacks a private good, that agent must hold both $g,h_{\bar s}$,
+since even one private good and one of these two goods yield only $29$.
+This proves the claim.
+
+There can be at most one active group because both would need $g$.
+If $s$ alone is active, $R_{\bar s}$ cannot have $g$ or $h_{\bar s}$,
+and all six private goods in group $\bar s$ remain with their initial
+owners. Thus $R_{\bar s}$ has utility at most $20$, a contradiction.
+Neither group is active. Consequently each $R_s$ must keep all three
+of her original goods, since $20+19/2<30$. All goods except $g$
+therefore retain their initial owners.
+
+Giving $g$ to $R_s$ violates EF2X for $Q_{\bar s}$, since removing
+$\ell_s,r_s$ leaves $h_s,g$ worth $32$. Giving $g$ to $P_{s,ij}$
+violates EF1 for $R_s$, since any single deletion leaves value at
+least $21+19/2>30$. Giving $g$ to $Q_s$ violates EF2X for $P_{s,xy}$,
+since removing $z_s,g$ leaves $x_s,y_s$ worth $36$. Thus $g$ stays
+in the pool and $Y=X$.
+
+For completeness, exchange one private good of $P_{A,xy}$ for
+$\ell_A$ from $R_A$, and give $g$ to $P_{A,xy}$. The resulting
+utilities of $R_A$ and $P_{A,xy}$ are $41$ and $29$, respectively.
+Every other utility is unchanged. The two new triples consist of
+single goods each worth at most $21$, so they satisfy EF2X.
+Agent $R_A$ values the new bundle of $P_{A,xy}$ at
+$21+10+19/2<41$. For either new triple, every observer other
+than its holder and $R_A$ values at most one of its goods positively.
+Thus EF1 holds against both triples.
+Against all unchanged bundles the only agent whose utility fell,
+$P_{A,xy}$, still satisfies both conditions, since the original
+deletion bounds against these bundles were at most $21$ for her.
+This gives a complete fair allocation.
+\end{proof}
+
+For $2n\le m\le 2n+4$, the improvement arguments above can start
+from any fair partial allocation with at least two goods per agent
+and the singleton bounds on pool goods. Indeed one can impose all
+initial utilities as lower bounds in the maximization, since every
+update weakly increases every utility. The example shows sharpness
+of the additive constant $4$ for this extension property.
+
+The obstruction extends to every $n\ge10$ with $m=2n+5$. For each
+additional agent add two new goods. She values each of her own new
+goods at 15 and all other goods at zero. Agent $R_A$ values each
+additional good at 21, and all other original agents value them at
+zero. Assign each new pair to its owner. These pairs satisfy both
+fairness inequalities since even $R_A$ faces at most 21 after one
+deletion. Both allocations in the proof therefore extend. Every new
+agent must retain both goods to reach 30. Deleting the new pairs and
+agents from any proposed allocation meeting the floors leaves a fair
+partial allocation on the original instance, up to the possible loss
+of $g$ to a new agent. The original proof forces the original bundles,
+so $R_A$ has utility 30. Placing $g$ with a new pair would then leave
+$R_A$ facing at least $21+19/2>30$ after every one-good deletion.
+
+The accompanying Python program independently checks the base case
+with doubled integer values. It enumerates only bundles worth at least
+60 to their owner that contain no good of zero value to her. This
+reduction is exact for the first stage, since discarding such goods
+preserves all utilities and can only decrease the two worst remainders
+for an observer (the sum excluding a largest value and the sum
+excluding the two smallest values, or zero for short bundles).
+The only reduced outcome is $X$. The program then tests all ten ways
+to place the only omitted good, as well as the complete witness with
+one lowered utility.

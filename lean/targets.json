@@ -9,5 +9,36 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-082522-9CB9-JointEnvyFreenessUpToOneGoodAndAnySeveralGoods",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b80c0d14ae48fe6ea387dd6e13982154cd83706af64877563a1083cc46ec12b2",
+      "source": {
+        "revision": "9f304feb3a988316bd52967bfe540d29b9ec301b",
+        "path": "README.md",
+        "sha256": "1f81fa7d9cd4747439e9f65612b5790e0867256cbb37a81723aabe3a4a0a935b",
+        "authors": [
+          "Georgios Amanatidis",
+          "Anna Korfiati",
+          "Spyridon Matiatos",
+          "Alexandros A. Voudouris"
+        ],
+        "locator": "Page 24, Section 6, Conclusion, third paragraph, first sentence, open question on combining envy-freeness up to one good with envy-freeness up to any number of goods from two on",
+        "prior_credit": "Georgios Amanatidis, Anna Korfiati, Spyridon Matiatos and Alexandros A. Voudouris pose the question in Section 6 of the selected edition, whose same paragraph notes that the existence of EFX allocations would settle it positively. By the account in Section 1.2 of the edition, EFX allocations exist for three agents by Bhaskar Ray Chaudhury, Jugal Garg and Kurt Mehlhorn, and for any number of agents with at most two or three distinct additive valuations by Ryoga Mahara and by Vishwa Prakash HV, Pratik Ghosal, Prajakta Nimbhorkar and Nithin Varma, so the question is open only for instances with at least four distinct valuations. Arash Ashuri, Vasilis Gkatzelis and Alkmini Sgouritsa proved that allocations envy-free up to any two goods exist for four agents, without the condition up to one good. Theorems 3.5 and 5.4 of the edition combine exact envy-freeness up to one good with approximate envy-freeness up to any number of goods from two on."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, every instance with a nonempty finite set $N$ of agents, a finite set $M$ of indivisible goods and nonnegative additive valuations $v_i$, $i\\in N$, admits a complete allocation $X=(X_i)_{i\\in N}$ that is simultaneously EF1 and EF$k$X.",
+          "title": "Joint envy-freeness up to one good and up to any several goods for additive valuations",
+          "value": "A proof would show that envy-freeness up to one good can always be combined with exact envy-freeness up to any two goods, turning the approximation factors proved in the edition into exact guarantees. A counterexample would give an additive instance in which no allocation has both properties, and by the remark in the same paragraph it would also show that EFX allocations need not exist for additive valuations."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，由非空有限参与者集合 $N$、有限的不可分物品集合 $M$ 与非负可加估值 $v_i$（$i\\in N$）构成的每个实例，都存在一个同时满足 EF1 与 EF$k$X 的完全分配 $X=(X_i)_{i\\in N}$。",
+          "title": "可加估值下去掉一件物品与去掉任意若干件物品两种近似无嫉妒能否同时实现",
+          "value": "证明将表明去掉一件物品无嫉妒总能与去掉任意两件物品的精确无嫉妒同时实现，从而把该版本证明的近似因子提升为精确保证。反例将给出一个可加实例，其中没有分配同时具备两种性质；由同一段的说明，这也将表明可加估值下 EFX 分配不一定存在。"
+        }
+      }
+    }
+  }
 }

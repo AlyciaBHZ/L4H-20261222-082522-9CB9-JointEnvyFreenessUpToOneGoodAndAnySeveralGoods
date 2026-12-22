@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the other bundle has fewer than k items the only removal leaves nothing. Empty bundles do not trigger the existential test.",
+      "clause": "source-claim",
+      "conclusion": "The two conditions are conjoined on the very same complete allocation. Neither a partial assignment nor a smaller approximation factor suffices.",
+      "definitions": "A total assignment gives disjoint covering fibers. The one-good clause uses existence, whereas the other tests every subset of the specified minimum size.",
+      "dependencies": "Page 5 supplies both definitions. The approximate algorithms discussed in the conclusion do not establish the exact conjunction.",
+      "hypotheses": "Every singleton value is a nonnegative real and bundle values are their sums. Zero-valued removed goods are allowed by Definition 2.1.",
+      "nonvacuity": "With two agents and two unit goods one per agent works. Concentrating both in one bundle fails the one-good test.",
+      "quantifiers": "The quantifier over removal counts starts at two, followed by arbitrary positive agent counts and arbitrary finite goods counts. The allocation may depend on all these inputs.",
+      "scope_and_credit": "The first sentence poses this for general additive values. The source and proposer names agree with the title page and the limited agent result is correctly separated.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73ea65a8b8467a701d7b909b5e8fd4b61e3ad5b51385060b5e16375a9bd8d3ed",
+  "repository": "lean4human/L4H-20261222-082522-9CB9-JointEnvyFreenessUpToOneGoodAndAnySeveralGoods",
+  "reviewer_operation": "site-review-1PrbL-snIZhvpUg4Qc62Dw40khklpyrpykFLj1lCSjk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The quantifier over removal counts starts at two, followed by arbitrary positive agent counts and arbitrary finite goods counts. The allocation may depend on all these inputs. A total assignment gives disjoint covering fibers. The one-good clause uses existence, whereas the other tests every subset of the specified minimum size. Every singleton value is a nonnegative real and bundle values are their sums. Zero-valued removed goods are allowed by Definition 2.1. The two conditions are conjoined on the very same complete allocation. Neither a partial assignment nor a smaller approximation factor suffices.",
+  "source_digest": "1f81fa7d9cd4747439e9f65612b5790e0867256cbb37a81723aabe3a4a0a935b",
+  "target_id": "proposition"
+}

@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b80c0d14ae48fe6ea387dd6e13982154cd83706af64877563a1083cc46ec12b2",
-      "source": {
-        "revision": "9f304feb3a988316bd52967bfe540d29b9ec301b",
-        "path": "README.md",
-        "sha256": "1f81fa7d9cd4747439e9f65612b5790e0867256cbb37a81723aabe3a4a0a935b",
-        "authors": [
-          "Georgios Amanatidis",
-          "Anna Korfiati",
-          "Spyridon Matiatos",
-          "Alexandros A. Voudouris"
-        ],
-        "locator": "Page 24, Section 6, Conclusion, third paragraph, first sentence, open question on combining envy-freeness up to one good with envy-freeness up to any number of goods from two on",
-        "prior_credit": "Georgios Amanatidis, Anna Korfiati, Spyridon Matiatos and Alexandros A. Voudouris pose the question in Section 6 of the selected edition, whose same paragraph notes that the existence of EFX allocations would settle it positively. By the account in Section 1.2 of the edition, EFX allocations exist for three agents by Bhaskar Ray Chaudhury, Jugal Garg and Kurt Mehlhorn, and for any number of agents with at most two or three distinct additive valuations by Ryoga Mahara and by Vishwa Prakash HV, Pratik Ghosal, Prajakta Nimbhorkar and Nithin Varma, so the question is open only for instances with at least four distinct valuations. Arash Ashuri, Vasilis Gkatzelis and Alkmini Sgouritsa proved that allocations envy-free up to any two goods exist for four agents, without the condition up to one good. Theorems 3.5 and 5.4 of the edition combine exact envy-freeness up to one good with approximate envy-freeness up to any number of goods from two on."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 2$, every instance with a nonempty finite set $N$ of agents, a finite set $M$ of indivisible goods and nonnegative additive valuations $v_i$, $i\\in N$, admits a complete allocation $X=(X_i)_{i\\in N}$ that is simultaneously EF1 and EF$k$X.",
@@ -38,7 +23,46 @@
           "title": "可加估值下去掉一件物品与去掉任意若干件物品两种近似无嫉妒能否同时实现",
           "value": "证明将表明去掉一件物品无嫉妒总能与去掉任意两件物品的精确无嫉妒同时实现，从而把该版本证明的近似因子提升为精确保证。反例将给出一个可加实例，其中没有分配同时具备两种性质；由同一段的说明，这也将表明可加估值下 EFX 分配不一定存在。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "With no goods every bundle is empty and the empty allocation satisfies both notions. With one agent her bundle holds every good, and comparing an agent with herself holds since values are nonnegative. A bundle with fewer goods than the removal number is compared after removing all of its goods, as Definition 2.1 prescribes.",
+        "correspondence": {
+          "conclusion": "Some map from goods to agents is a complete allocation that is envy-free up to one good and envy-free up to any set of goods whose size is the removal number or the whole bundle when it is smaller, as in Definition 2.1.",
+          "correspondence": "The finite index types for agents and goods stand for the sets of agents and goods of the edition, a map from goods to agents is exactly a complete allocation with possibly empty bundles, and sums of real values give additive valuations. Both notions are those of Definition 2.1 with the factor equal to one, including the convention that removed goods may have value zero. Quantifying over every removal number from two on matches the phrase for every value at least two. Since envy-freeness up to any two goods implies the notion for every larger removal number, the statement is equivalent to its case of two removed goods, and a counterexample for any removal number is one for two.",
+          "definitions": "allocBundle sends an allocation, given as a map from goods to agents, and an agent to the set of goods mapped to that agent. goodsValue sums the values of a set of goods for one agent. IsEF1 says that for every ordered pair of agents whose second bundle is nonempty, some good of that bundle can be removed so that the first agent values her own bundle at least as much as the rest. IsEFkX with a removal number says that for every ordered pair of agents and every subset of the second bundle whose size is the minimum of the removal number and the bundle size, the first agent values her own bundle at least as much as the rest.",
+          "hypotheses": "The removal number is a natural number at least two, the number of agents is positive, the number of goods is any natural number, and every agent values every good by a nonnegative real number, with bundle values given by sums.",
+          "reviewer": "site-review-1PrbL-snIZhvpUg4Qc62Dw40khklpyrpykFLj1lCSjk",
+          "scope": "All instances of indivisible goods with nonnegative additive valuations and at least one agent, and every removal number from two on, as in the model of Section 2 of the edition.",
+          "source_statement": "Page 24, Section 6, Conclusion, third paragraph, first sentence, open question on combining envy-freeness up to one good with envy-freeness up to any number of goods from two on: it remains open whether EF1 and EFkX can always be satisfied simultaneously for k ≥ 2"
+        },
+        "dependencies": "Mathlib with file-scope definitions of the bundles of a complete allocation given as a map from goods to agents, the additive value of a set of goods, envy-freeness up to one good, and envy-freeness up to any given number of goods as in Definition 2.1 of the edition.",
+        "domains": "Agents and goods are indexed by finite ranges, the number of agents is positive and the number of goods is any natural number, valuations are nonnegative real numbers per agent and good, and the removal number is any natural number from two on.",
+        "evidence": {
+          "audit_sha256": "f87ceb87087837350d95d1fbb6bb1ad9a04079f71d05746bcd54c681f6e89359",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73ea65a8b8467a701d7b909b5e8fd4b61e3ad5b51385060b5e16375a9bd8d3ed"
+        },
+        "nonvacuity": "The two notions are independent: in the example of Section 1, with the larger value set to two, two agents with identical values one, two and two, the first good given to one agent and the other two to the other, the allocation is envy-free up to any two goods but not up to one good, and a Lean check of this example with the same definitions confirms both facts. The claim holds for at most three agents by the EFX results that the edition reports, so it is not vacuous, and it is open from four agents with distinct valuations on.",
+        "preparer": "site-publication-9f304feb3a988316bd52967bfe540d29b9ec301b",
+        "reviewer": "site-review-1PrbL-snIZhvpUg4Qc62Dw40khklpyrpykFLj1lCSjk",
+        "source_sha256": "1f81fa7d9cd4747439e9f65612b5790e0867256cbb37a81723aabe3a4a0a935b",
+        "target_digest": "b80c0d14ae48fe6ea387dd6e13982154cd83706af64877563a1083cc46ec12b2"
+      },
+      "source": {
+        "authors": [
+          "Georgios Amanatidis",
+          "Anna Korfiati",
+          "Spyridon Matiatos",
+          "Alexandros A. Voudouris"
+        ],
+        "locator": "Page 24, Section 6, Conclusion, third paragraph, first sentence, open question on combining envy-freeness up to one good with envy-freeness up to any number of goods from two on",
+        "path": "README.md",
+        "prior_credit": "Georgios Amanatidis, Anna Korfiati, Spyridon Matiatos and Alexandros A. Voudouris pose the question in Section 6 of the selected edition, whose same paragraph notes that the existence of EFX allocations would settle it positively. By the account in Section 1.2 of the edition, EFX allocations exist for three agents by Bhaskar Ray Chaudhury, Jugal Garg and Kurt Mehlhorn, and for any number of agents with at most two or three distinct additive valuations by Ryoga Mahara and by Vishwa Prakash HV, Pratik Ghosal, Prajakta Nimbhorkar and Nithin Varma, so the question is open only for instances with at least four distinct valuations. Arash Ashuri, Vasilis Gkatzelis and Alkmini Sgouritsa proved that allocations envy-free up to any two goods exist for four agents, without the condition up to one good. Theorems 3.5 and 5.4 of the edition combine exact envy-freeness up to one good with approximate envy-freeness up to any number of goods from two on.",
+        "revision": "9f304feb3a988316bd52967bfe540d29b9ec301b",
+        "sha256": "1f81fa7d9cd4747439e9f65612b5790e0867256cbb37a81723aabe3a4a0a935b"
+      },
+      "state": "ready",
+      "target_digest": "b80c0d14ae48fe6ea387dd6e13982154cd83706af64877563a1083cc46ec12b2"
     }
   }
 }
